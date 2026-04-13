@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Couple Nexus</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="short icon" href="images/favicon.png" type="image/png">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="icon" type="image/png" href="images/favicon1.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ec4899">
+
+<audio id="bg-audio" loop>
+    <source src="audio/Barishal_er_maiya_tumi.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('SW Registered'))
+        .catch(err => console.log('SW Failed', err));
+    });
+  }
+</script>
+</head>
+<body id="main-body">
+
+    <div class="audio-control" onclick="toggleAudio()">
+        <span id="audio-icon">🔈</span>
+        <audio id="bg-audio" loop>
+            <source src="audio/Barishal_er_maiya_tumi.mpeg" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div id="login-page" class="page active">
+        <div class="glass-card">
+            <h2>Secure Entry</h2>
+            <p>HeartCode Nexus Login</p>
+            <input type="text" id="login-name" placeholder="Exact Name (Jisan)">
+            <input type="email" id="login-email" placeholder="Email (mdjisan641160@gmail.com)">
+            <input type="password" id="login-pass" placeholder="Password (12345)">
+            <button onclick="validateLogin()">Access Vault</button>
+            <p id="error-msg" class="security-alert"></p>
+        </div>
+    </div>
+
+    <div id="dashboard-page" class="page">
+        <div class="nav-container text-center">
+            <h1>Distance Bridge Dashboard</h1>
+            <div class="mic-section">
+                <button id="mic-btn" onclick="startVoice()">🎤 Give Voice Command</button>
+                <p id="voice-status">Say "Time", "Countdown", "Media", or "Portal"</p>
+            </div>
+            
+            <div class="button-grid">
+                <button onclick="showSection('timezone')">🌐 Time Zone Sync</button>
+                <button onclick="showSection('countdown-sec')">⏳ Countdown & Calendar</button>
+                <button onclick="showSection('private-media')">📸 Private Media Feed</button>
+                <button onclick="showSection('video-portal')">🎥 Video Call & Stream</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="section-container" class="page">
+        <button class="back-btn" onclick="goBack()">← Back to Dashboard</button>
+        
+        <div id="timezone" class="content-section flex-col-center">
+            <h2>Global Sync</h2>
+            <div class="clock-flex">
+                <div class="clock-box"><h3>Bangladesh</h3><p id="local-time">00:00:00</p></div>
+                <div class="clock-box"><h3>Saudi Arabia</h3><p id="abroad-time">00:00:00</p></div>
+            </div>
+        </div>
+
+        <div id="countdown-sec" class="content-section flex-col-center">
+            <h2>Meeting Countdown</h2>
+            <div id="timer" class="timer-flex"></div>
+            <div class="timer-settings">
+                <p>Change Meeting Date:</p>
+                <input type="datetime-local" id="user-date-input">
+                <button class="small-btn" onclick="saveNewMeetingDate()">Update & Save Timer</button>
+            </div>
+        </div>
+
+        <div id="private-media" class="content-section flex-col-center">
+            <h2>🔒 Private Moments</h2>
+            <div class="media-upload-container flex-center">
+                <div class="upload-controls flex-col-center">
+                    <input type="file" id="media-input" accept="image/*" multiple="multiple" hidden>
+                    <button class="gold-btn" onclick="document.getElementById('media-input').click()">➕ Upload New Photo</button>
+                </div>
+                <img src="images/jisan.png" alt="Couple Illustration" class="couple-img">
+            </div>
+            <div id="media-feed" class="media-grid"></div>
+        </div>
+
+        <div id="video-portal" class="content-section flex-col-center">
+            <h2>🎥 Private Stream Portal</h2>
+            <div class="video-portal-layout flex-center">
+                <div class="video-container flex-col">
+                    <div class="video-box"><p>You</p><video id="local-video" autoplay muted></video></div>
+                    <div class="video-box"><p>Partner</p><div class="placeholder-video" id="remote-status">Offline...</div></div>
+                </div>
+                <div class="video-controls flex-col">
+                    <button class="control-btn" onclick="startCamera()" id="cam-btn">📹 Start Camera</button>
+                    <button class="control-btn call-btn" onclick="startCall()">📞 Call</button>
+                    <button class="control-btn hangup-btn" onclick="endCall()">📵 Hang Up</button>
+                    <button class="control-btn stream-btn" onclick="startWatchParty()">🎬 Watch Together</button>
+                </div>
+            </div>
+            <div id="youtube-party" style="display:none; width: 100%; max-width: 600px; margin-top: 20px;">
+                <iframe id="shared-video" width="100%" height="315" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="love-anim-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

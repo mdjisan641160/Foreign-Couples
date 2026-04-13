@@ -1,0 +1,22 @@
+{
+  "short_name": "Elite Nexus",
+  "name": "Elite Couple Nexus",
+  "icons": [
+    {
+      "src": "images/favicon1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/favicon1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "./index.html",
+  "display": "standalone",
+  "theme_color": "#ec4899",
+  "background_color": "#fff5f7"
+}
